@@ -30,7 +30,7 @@
 
 <main class="doc">
 <h1>Honey Bloom Privacy Policy</h1>
-<p class="meta">Effective date: November 27, 2026 (previous version: November 23, 2026)</p>
+<p class="meta">Effective date: November 29, 2026 (previous version: November 27, 2026)</p>
 
 <p>Honey Bloom (the "App") is a mobile puzzle game by Sammul Studio (representative: Jo Minjun; the "Developer"). This policy tells you which data the App uses, where the App keeps it, and how the App uses it.</p>
 
@@ -85,10 +85,12 @@
   <tr><td>App instance ID (a random identifier created for each installation), device data such as device model, operating system and app version, and the approximate location that can be derived from your IP address</td><td>To understand the number of users and their environments</td></tr>
   <tr><td>Device advertising identifiers: the Android Advertising ID, and the iOS IDFA (only if you allow tracking)</td><td>To measure ad revenue and users (analytics linked to AdMob)</td></tr>
   <tr><td>Play records: level start, failure and completion with the level number, item use, petal spending, petal continue offers and the petal shortage bundle screen shown (level number and which continue it was), ad rewards received, interstitial ads shown</td><td>To find hard levels and where players stop, and to adjust ad frequency</td></tr>
+  <tr><td>In-app purchases: the ID and name of the product bought, its price, currency and quantity</td><td>To understand the number of purchases and revenue</td></tr>
   <tr><td>Crash and error records (the code location of the error and the kinds of steps the app went through before it), the type of a sound playback failure or of the reason a sound was not played, with the app's state at that time (whether the app was in the foreground or background, whether the music and sound effect volumes were zero, and whether the music was paused), the type of a save failure, the type of a progress backup problem, and the type of reason a server currency sync was refused or failed</td><td>To fix errors</td></tr>
 </table>
 <ul>
   <li>When the App starts, it gets the interstitial ad conditions from Firebase. This request also uses the app instance ID.</li>
+  <li>When a store payment (App Store or Google Play) completes, Firebase analytics can record the in-app purchase data above automatically, without code in the App. This record does not include payment method details such as card numbers.</li>
   <li>The App does not send your anonymous account ID, short account ID, nickname, email address or game save contents to analytics or error reporting. The App does not set a user ID in analytics or error reporting. Because of this, analytics and error records are not linked to the account in section 2.</li>
   <li>For users in the EEA, the UK or Switzerland, the choice on the consent screen also applies to Firebase analytics (see section 8). If you do not consent, Google consent mode treats analytics storage as denied.</li>
 </ul>
