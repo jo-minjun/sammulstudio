@@ -30,7 +30,7 @@
 
 <main class="doc">
 <h1>Honey Bloom Privacy Policy</h1>
-<p class="meta">Effective date: November 29, 2026 (previous version: November 27, 2026)</p>
+<p class="meta">Effective date: November 30, 2026 (previous version: November 29, 2026)</p>
 
 <p>Honey Bloom (the "App") is a mobile puzzle game by Sammul Studio (representative: Jo Minjun; the "Developer"). This policy tells you which data the App uses, where the App keeps it, and how the App uses it.</p>
 
@@ -53,11 +53,11 @@
   <tr><td>Currency ledger: your balances of petals, item stock, boost time and unlimited lives, and the records of what you got and spent (record ID, record type, level number, item type, product, petal continue count, ad reward type and video reward slot number, league season ID, economy config version, device date and time of the record, and the server's result). The record ID of an ad reward record is the ad receipt ID</td><td>To check what you get and spend, to keep your balances, to block rewards that were not earned</td></tr>
   <tr><td>Purchase records: transaction ID, product, amount and currency, purchase time, platform, transaction environment (real or test), currency and benefits granted, refund status, transaction events (event ID, type, time), the buying account, the account token sent with the purchase to the store (a random identifier), and the list of accounts that can use a permanent product</td><td>To confirm purchases, deliver and restore products, handle refunds, and keep transaction records</td></tr>
   <tr><td>Consent to provide refund review data (iOS): your answer, the version of the consent text, the time</td><td>To send the data in section 6 only when you agreed</td></tr>
-  <tr><td>League: nickname, chosen profile picture, season, tier, group, score, season results and rewards</td><td>To show the leaderboard, to calculate rankings, promotion and demotion, and season rewards</td></tr>
+  <tr><td>League: nickname, chosen profile picture, season, tier, score, season results and rewards</td><td>To show the leaderboard, to calculate rankings, promotion and demotion, and season rewards</td></tr>
 </table>
 <ul>
-  <li>In the league, you compete for one week against up to 30 players in the same group. When you clear your first level in a week, the server puts you in the league.</li>
-  <li>Other players in your group can see your nickname, profile picture and score on the leaderboard. To build the leaderboard, the apps of players in your group also receive your anonymous account ID and the time you joined the group, but they do not show them. Do not use a nickname that identifies you, such as your real name or contact details.</li>
+  <li>In the league, you compete for one week against every player in the same tier. When you clear your first level in a week, the server puts you on the leaderboard of your tier.</li>
+  <li>Other players in your tier can see your nickname, profile picture and score on the leaderboard. The leaderboard shows the top 100 players and the player who views it. To build the leaderboard, the apps of players in your tier also receive your anonymous account ID and the time you joined the leaderboard, but they do not show them. Do not use a nickname that identifies you, such as your real name or contact details.</li>
   <li>The App sells products through in-app purchases of the Apple App Store and Google Play. The stores handle payment details such as card numbers, and the App and the Developer do not receive them. To confirm a purchase, the App sends the transaction data from the store to the server, and the server checks that transaction with the store. The server does not write signed transactions, purchase tokens or account tokens to its logs.</li>
   <li>The App does not put your email address, phone number, advertising identifier or location in this server data.</li>
   <li>Location: this data is stored in Cloud Firestore in the Seoul, South Korea region (asia-northeast3), and the server functions run in the same region. Firebase Authentication handles the anonymous account and the game account link, and this data can be stored on Google servers in the USA and other countries.</li>
@@ -116,7 +116,7 @@
 <ol>
   <li>The server marks the account as deleted. After this, the server refuses all writes from this account.</li>
   <li>The server moves your purchase records to pseudonymous records that are no longer linked to your account (see below).</li>
-  <li>The server deletes, without delay, your progress backup, your currency ledger (balances and records), your short account ID, your league records for all seasons, your nickname, your profile picture, the transfer tickets this account created or redeemed, and your consent records for refund review data. Group records of a season that has ended but is not settled yet are deleted when that season is settled, so that the results of the other players in the group do not change.</li>
+  <li>The server deletes, without delay, your progress backup, your currency ledger (balances and records), your short account ID, your league records for all seasons, your nickname, your profile picture, the transfer tickets this account created or redeemed, and your consent records for refund review data. Leaderboard records of a season that has ended but is not settled yet are deleted when that season is settled, so that the results of the other players on the leaderboard do not change.</li>
   <li>The server deletes your anonymous (authentication) account. The link to your Game Center or Play Games account is removed too.</li>
   <li>The App deletes the game progress, petals and items on your device.</li>
 </ol>
