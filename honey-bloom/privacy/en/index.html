@@ -30,7 +30,7 @@
 
 <main class="doc">
 <h1>Honey Bloom Privacy Policy</h1>
-<p class="meta">Effective date: December 9, 2026 (previous version: December 1, 2026)</p>
+<p class="meta">Effective date: December 15, 2026 (previous version: December 9, 2026)</p>
 
 <p>Honey Bloom (the "App") is a mobile puzzle game by Sammul Studio (representative: Jo Minjun; the "Developer"). This policy tells you which data the App uses, where the App keeps it, and how the App uses it.</p>
 
@@ -41,6 +41,7 @@
   <li>Settings</li>
   <li>Ad reward records (ad attempt IDs and receipt IDs)</li>
   <li>Currency records that the App has not sent to the server yet (see section 2)</li>
+  <li>Your agreement to the Terms of Use (the terms version you agreed to, the device time when you agreed, the anonymous account ID that the agreement was sent to)</li>
 </ul>
 <p>The vibration and reduce motion settings, the ad attempt records, and the reward records of life ads and continue-after-failure ads stay only on your device. The rewards of boost ads, video reward ads and doubled clear reward ads are sent to the currency ledger in section 2, with the ad receipt ID as the record ID. When you delete the App, the data on your device is deleted. The server data in section 2 stays when you delete the App, so you can get your progress and currency back when you install the App again with the same Game Center or Play Games account.</p>
 
@@ -52,6 +53,7 @@
   <tr><td>Progress backup: current level, completed levels, unclaimed clear rewards, tutorial progress, language and music and sound effect volumes, backup time</td><td>To restore your progress when you install the App again or change devices</td></tr>
   <tr><td>Currency ledger: your balances of petals, item stock, boost time and unlimited lives, and the records of what you got and spent (record ID, record type, level number, item type, product, petal continue count, ad reward type and video reward slot number, daily mission date and mission place, 7-day box number, league season ID, economy config version, device date and time of the record, and the server's result), and your daily mission progress (that day's levels cleared, items used in total and by item, and boost time used, the missions rewarded, the number of days with every mission done, the boxes opened, and the last time a mission counted). The record ID of an ad reward record is the ad receipt ID</td><td>To check what you get and spend, to keep your balances, to check daily mission rewards, to block rewards that were not earned</td></tr>
   <tr><td>Purchase records: transaction ID, product, amount and currency, purchase time, platform, transaction environment (real or test), currency and benefits granted, refund status, transaction events (event ID, type, time), the buying account, the account token sent with the purchase to the store (a random identifier), and the list of accounts that can use a permanent product</td><td>To confirm purchases, deliver and restore products, handle refunds, and keep transaction records</td></tr>
+  <tr><td>Agreement to the Terms of Use: the terms version you agreed to, the device time when you agreed, the time the server received it. The server also keeps the same data in the currency ledger as a record with no petal change</td><td>To confirm and record that you agreed to the Terms of Use</td></tr>
   <tr><td>Consent to provide refund review data (iOS): your answer, the version of the consent text, the time</td><td>To send the data in section 6 only when you agreed</td></tr>
   <tr><td>League: nickname, chosen profile picture, season, tier, score, season results and rewards</td><td>To show the leaderboard, to calculate rankings, promotion and demotion, and season rewards</td></tr>
 </table>
@@ -89,7 +91,8 @@
   <tr><td>Crash and error records (the code location of the error and the kinds of steps the app went through before it), the type of a sound playback failure or of the reason a sound was not played, with the app's state at that time (whether the app was in the foreground or background, whether the music and sound effect volumes were zero, and whether the music was paused), the type of a save failure, the type of a progress backup problem, and the type of reason a server currency sync was refused or failed</td><td>To fix errors</td></tr>
 </table>
 <ul>
-  <li>When the App starts, it gets the interstitial ad conditions from Firebase. This request also uses the app instance ID.</li>
+  <li>The App starts analytics and error reporting only after you agree to the Terms of Use. On a device that has already agreed, it starts them when the App opens. Right before it starts them, the App deletes, without sending, the error reports that stayed on the device while collection was off. When you delete your account, the App stops analytics and error reporting and keeps them stopped until you agree to the Terms of Use again.</li>
+  <li>When the App starts, it gets the interstitial ad conditions from Firebase. The App sends this request even before you agree to the Terms of Use, and this request also uses the app instance ID.</li>
   <li>When a store payment (App Store or Google Play) completes, Firebase analytics can record the in-app purchase data above automatically, without code in the App. This record does not include payment method details such as card numbers.</li>
   <li>The App does not send your anonymous account ID, short account ID, nickname, email address or game save contents to analytics or error reporting. The App does not set a user ID in analytics or error reporting. Because of this, analytics and error records are not linked to the account in section 2.</li>
   <li>For users in the EEA, the UK or Switzerland, the choice on the consent screen also applies to Firebase analytics (see section 8). If you do not consent, Google consent mode treats analytics storage as denied.</li>
@@ -110,15 +113,15 @@
 <p>Meta processes this data under Meta's policies. For more information, see the <a href="https://www.facebook.com/privacy/policy/">Meta Privacy Policy</a>.</p>
 
 <h2>5. Retention and deletion</h2>
-<p>The Developer keeps the account data, progress backup, currency ledger and league records in section 2 while your account exists. League records are kept after a season ends, to show the rankings of past seasons.</p>
+<p>The Developer keeps the account data, progress backup, currency ledger, league records and your agreement to the Terms of Use in section 2 while your account exists. League records are kept after a season ends, to show the rankings of past seasons.</p>
 <p>However, an account that is not linked to a game account is deleted within 1 week after it has not been used for 1 year. The server then deletes the same data in the same sequence as Delete Account below, and keeps purchase records as pseudonymous records as described below. An account linked to a Game Center or Play Games account is not deleted, even when it is not used. A sign-in (authentication account) with no data stored on the server is not deleted either. Such a sign-in holds no information other than the anonymous account ID.</p>
 <p>You can delete your account and its data yourself in the App under Settings &gt; Delete Account. The deletion occurs in this sequence:</p>
 <ol>
   <li>The server marks the account as deleted. After this, the server refuses all writes from this account.</li>
   <li>The server moves your purchase records to pseudonymous records that are no longer linked to your account (see below).</li>
-  <li>The server deletes, without delay, your progress backup, your currency ledger (balances and records), your short account ID, your league records for all seasons, your nickname, your profile picture, the transfer tickets this account created or redeemed, and your consent records for refund review data. Leaderboard records of a season that has ended but is not settled yet are deleted when that season is settled, so that the results of the other players on the leaderboard do not change.</li>
+  <li>The server deletes, without delay, your progress backup, your currency ledger (balances and records), your short account ID, your league records for all seasons, your nickname, your profile picture, the transfer tickets this account created or redeemed, your consent records for refund review data, and your agreement to the Terms of Use. Leaderboard records of a season that has ended but is not settled yet are deleted when that season is settled, so that the results of the other players on the leaderboard do not change.</li>
   <li>The server deletes your anonymous (authentication) account. The link to your Game Center or Play Games account is removed too.</li>
-  <li>The App deletes the game progress, petals and items on your device.</li>
+  <li>The App deletes the game progress, petals, items and your agreement to the Terms of Use on your device. Because of this, the App asks you to agree to the Terms of Use again before it next opens the home screen.</li>
 </ol>
 <p>You cannot recover deleted data. Petals and items do not come back.</p>
 <ul>
