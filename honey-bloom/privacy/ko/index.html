@@ -64,6 +64,9 @@
   <li>앱은 이메일, 전화번호, 기기 광고 식별자, 위치를 이 서버 정보에 넣지 않는다.</li>
   <li>저장 위치: 위 정보는 Cloud Firestore의 대한민국 서울 리전(asia-northeast3)에 저장되고, 서버 함수도 같은 리전에서 실행된다. 익명 계정과 게임 계정 연결은 Firebase Authentication이 처리하며, Google의 미국 등 서버에 저장될 수 있다.</li>
   <li>앱이 서버에 요청하면, Google Cloud의 로그에 IP 주소 같은 접속 기록이 남을 수 있다.</li>
+  <li>앱 확인: 앱은 서버 요청이 진짜 이 앱에서 왔는지 확인하려고 Google의 Firebase App Check를 쓴다. 앱은 서버에 요청할 때 유효한 앱 확인 토큰이 없으면, 기기에서 확인 정보를 받아 Firebase App Check에 보낸다. iOS에서는 Apple의 App Attest(쓸 수 없는 기기에서는 DeviceCheck)가 확인 정보를 만들고, App Attest는 기기에서 만든 키의 확인을 Apple 서버에 요청한다. Android에서는 Google Play의 Play Integrity가 앱의 패키지 이름·버전·서명 인증서, 기기에 로그인한 Google 계정의 이 앱 라이선스 상태, 기기 인증 정보를 처리해 확인 정보를 만든다.</li>
+  <li>Firebase App Check는 확인 정보를 보관하지 않고, 확인한 앱에 최대 7일 동안 쓸 수 있는 토큰을 준다. 앱은 이 토큰을 서버 요청에 함께 보낸다. 개발자는 확인 정보와 토큰을 서버에 저장하지 않지만, 토큰이 유효한지 확인한 결과는 Google Cloud의 로그에 남을 수 있다.</li>
+  <li>기기에 계정이 없는 새 설치에서는 앱이 이용약관 동의 전에 확인 정보를 보내지 않는다. 약관이 바뀌어 다시 동의를 받을 때처럼 기기에 계정이 남아 있으면, 앱은 동의 전에도 서버에 요청하면서 확인 정보를 보낼 수 있다.</li>
 </ul>
 
 <h2>3. 광고 (Google AdMob)</h2>
@@ -143,10 +146,11 @@
 <h2>6. 처리 위탁과 국외 이전</h2>
 <table>
   <tr><th>받는 자</th><th>내용</th></tr>
-  <tr><td>Google LLC (미국)<br>(<a href="https://support.google.com/policies/contact/general_privacy_form">문의 양식</a>)</td><td>처리 위탁: Google은 Firebase(Cloud Firestore, Cloud Functions, Firebase Authentication)로 계정, 진행 백업, 재화 원장, 리그 서버를 운영하고 데이터를 저장한다. 항목은 2번의 정보와 접속 기록이다. Cloud Firestore 데이터의 저장 위치는 대한민국 서울 리전(asia-northeast3)이고, 인증 계정 정보는 미국 등 Google 서버에 저장될 수 있다. 보유 기간은 5번과 같다.</td></tr>
+  <tr><td>Google LLC (미국)<br>(<a href="https://support.google.com/policies/contact/general_privacy_form">문의 양식</a>)</td><td>처리 위탁: Google은 Firebase(Cloud Firestore, Cloud Functions, Firebase Authentication)로 계정, 진행 백업, 재화 원장, 리그 서버를 운영하고 데이터를 저장한다. Google은 Firebase App Check와 Play Integrity(Android)로 앱 확인도 처리한다. 항목은 2번의 정보와 접속 기록이다. Cloud Firestore 데이터의 저장 위치는 대한민국 서울 리전(asia-northeast3)이고, 인증 계정 정보는 미국 등 Google 서버에 저장될 수 있다. 앱 확인 정보는 미국 등 Google 서버에서 처리될 수 있다. 보유 기간은 5번과 같다. 다만 Firebase App Check는 앱 확인 정보를 보관하지 않고, Play Integrity는 Google이 정한 기간 뒤에 지운다.</td></tr>
   <tr><td>Google LLC (미국)<br>(<a href="https://support.google.com/policies/contact/general_privacy_form">문의 양식</a>)</td><td>국외 이전: Google은 광고를 요청하고, 보여 주고, 측정한다. Google은 Firebase로 앱 분석, 오류 보고, 광고 조건 값 전달도 처리한다. 항목은 3번의 광고 관련 정보와 4번의 Firebase 정보다. 앱은 광고를 요청할 때, 그리고 앱을 쓰는 동안 이 정보를 인터넷으로 Google 서버(미국 등)에 보낸다. 광고 정보의 보유 기간은 Google 정책을 따르고, Firebase 정보의 보유 기간은 5번과 같다. 사용자는 iOS 추적 허용을 거부하거나 Android 광고 ID를 삭제해서 맞춤형 광고를 거부할 수 있다. 광고 정보 전송 자체를 원하지 않는 사용자는 앱을 쓰지 않아야 한다.</td></tr>
   <tr><td>Meta Platforms, Inc. (미국)<br>(<a href="https://www.facebook.com/privacy/policy/">Meta 개인정보처리방침</a>)</td><td>국외 이전(iOS): Meta는 Meta에 낸 앱 설치 광고의 성과를 측정한다. 항목은 4번의 Meta 정보다. 앱은 앱을 쓰는 동안 이 정보를 인터넷으로 Meta 서버(미국 등)에 보낸다. 보유 기간은 Meta 정책을 따른다. 사용자는 iOS 추적 허용을 거부해서 기기 광고 식별자를 보내지 않게 할 수 있다. 이 정보 전송 자체를 원하지 않는 사용자는 iOS 앱을 쓰지 않아야 한다.</td></tr>
   <tr><td>Apple Inc. (미국)</td><td>제3자 제공(iOS, 동의한 경우에만): 사용자가 환불을 요청해 Apple이 심사 자료를 요청하면, 서버는 그 구매의 지급 여부와 사용 비율을 Apple에 보낸다. 목적은 Apple의 환불 심사다. 사용자는 설정 &gt; 환불 심사 자료 제공을 켜고 안내 창에서 동의할 수 있다. 동의하지 않아도 구매하고 환불을 요청할 수 있으며, 같은 설정에서 언제든 동의를 철회할 수 있다. 동의하지 않았거나, 철회했거나, 계정을 지웠으면 서버는 이 자료를 보내지 않는다. 보유 기간은 Apple 정책을 따른다.</td></tr>
+  <tr><td>Apple Inc. (미국)</td><td>국외 이전(iOS): Apple은 App Attest와 DeviceCheck로 앱 확인을 처리한다. 항목은 App Attest의 기기 키 확인 요청과 DeviceCheck의 기기 토큰이다(2번 참고). 새 확인이 필요할 때, App Attest는 기기에서 인터넷으로 Apple 서버에 확인을 요청하고, DeviceCheck를 쓰는 기기의 토큰은 Firebase App Check가 Apple 서버에 보내 확인한다. 보유 기간은 Apple 정책을 따른다.</td></tr>
 </table>
 
 <h2>7. 알림</h2>
