@@ -33,6 +33,10 @@
   --leading-heading: 1.15;
   --leading-prose: 1.65;
 }
+:lang(zh-Hant) {
+  --leading-heading: 1.2;
+  --leading-prose: 1.7;
+}
 @media (max-width: 640px) {
   :root { --section-gap: 56px; }
 }
@@ -52,6 +56,11 @@ body {
   background: var(--canvas);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
+}
+/* 한자는 낱말 사이에 공백이 없어서 keep-all이면 문장 부호에서만 줄이 바뀐다. Pretendard에는 번체 한자가 없고, 전각 쉼표와 낫표를 좁게 그려서 쓰지 않는다. */
+body:lang(zh-Hant) {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+  word-break: normal;
 }
 .top, main, footer > div {
   width: min(100% - 2 * var(--page-gutter), var(--page-width));
@@ -89,7 +98,7 @@ h1 .alt { display: inline-block; font-weight: var(--weight-light); color: var(--
 h2 { margin: var(--section-gap) 0 24px; font-size: 1.5rem; line-height: 1.25; }
 p { margin: 12px 0 0; }
 
-.top { display: flex; gap: 8px; padding-top: 24px; }
+.top { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 24px; }
 .top .lang { margin-left: auto; }
 .top a, .contact a, .button {
   display: inline-flex;
@@ -103,6 +112,11 @@ p { margin: 12px 0 0; }
   text-decoration: none;
 }
 .top a:hover, .contact a:hover { background: var(--hairline); }
+/* 360px 화면에서 돌아가기와 언어 링크 두 개가 한 줄에 들어간다. */
+@media (max-width: 400px) {
+  .top { gap: 6px; }
+  .top a { padding: 0 12px; }
+}
 .contact a[href^="mailto:"], .button { background: var(--ink); color: var(--canvas); }
 .button { margin-top: 20px; }
 .contact a[href^="mailto:"]:hover, .button:hover { background: var(--ink-soft); }
@@ -156,6 +170,10 @@ header .kind, .lead {
 
 .features { margin: 24px 0 0; padding: 0; list-style: none; }
 .features li { padding: 16px 0; border-top: 1px solid var(--hairline-soft); line-height: var(--leading-prose); }
+
+.rating { display: flex; align-items: center; gap: 16px; }
+.rating img { flex: none; }
+.rating p { margin: 0; line-height: var(--leading-prose); }
 
 .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin: 0; }
 .facts dt, .facts dd { margin: 0; padding: 16px 0; border-top: 1px solid var(--hairline-soft); }
